@@ -82,7 +82,7 @@ if [[ $opt_localip = t ]]; then
     localip=$(ifconfig "$active_adapter" | awk '/inet / {print $2}' | paste -sd ';' -)
 fi
 
-distro="macOS $(sw_vers -productVersion)"
+distro="macOS $(sw_vers -productVersion), build $(sw_vers -buildVersion)"
 kernel=$(uname)
 uptime=$(uptime 2>/dev/null | sed -e 's/.*up\s*//' -e 's/,\s*[0-9]* user.*//')
 shell="$SHELL"
